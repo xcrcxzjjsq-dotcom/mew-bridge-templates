@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "kind": "mew-bridge-templates",
+  "name": "Mew 官方 · 文本与数据小工具",
+  "templates": [
+    {
+      "id": "tool-json-format",
+      "name": "JSON 美化",
+      "description": "把 input 中的压缩 JSON 字符串格式化为 2 空格缩进的可读 JSON，方便阅读与核对字段。",
+      "kind": "script",
+      "category": "dev",
+      "requirement": "需要本机已安装 Node.js（随 Mew 自带运行环境可用）",
+      "preview": "JavaScript 脚本 · 通过 input 传入文本",
+      "risk": "read",
+      "script": {
+        "language": "javascript",
+        "source": "import fs from 'node:fs';\nconst input = fs.readFileSync(0, 'utf8');\nconst text = input.trim();\nif (!text) { console.error('请通过 input 传入 JSON 文本'); process.exit(1); }\ntry { console.log(JSON.stringify(JSON.parse(text), null, 2)); }\ncatch (e) { console.error('JSON 解析失败：' + e.message); process.exit(1); }\n",
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "tool-json-minify",
+      "name": "JSON 压缩",
+      "description": "把 input 中的 JSON 压缩为单行，去掉多余空白与换行。",
+      "kind": "script",
+      "category": "dev",
+      "requirement": "需要本机已安装 Node.js（随 Mew 自带运行环境可用）",
+      "preview": "JavaScript 脚本 · 通过 input 传入文本",
+      "risk": "read",
+      "script": {
+        "language": "javascript",
+        "source": "import fs from 'node:fs';\nconst input = fs.readFileSync(0, 'utf8');\nconst text = input.trim();\nif (!text) { console.error('请通过 input 传入 JSON 文本'); process.exit(1); }\ntry { console.log(JSON.stringify(JSON.parse(text))); }\ncatch (e) { console.error('JSON 解析失败：' + e.message); process.exit(1); }\n",
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "tool-base64-encode",
+      "name": "Base64 编码",
+      "description": "把 input 文本按 UTF-8 编码为 Base64 字符串（支持中文）。",
+      "kind": "script",
+      "category": "dev",
+      "requirement": "需要本机已安装 Node.js（随 Mew 自带运行环境可用）",
+      "preview": "JavaScript 脚本 · 通过 input 传入文本",
+      "risk": "read",
+      "script": {
+        "language": "javascript",
+        "source": "import fs from 'node:fs';\nconst input = fs.readFileSync(0, 'utf8');\nconsole.log(Buffer.from(input, 'utf8').toString('base64'));\n",
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "tool-base64-decode",
+      "name": "Base64 解码",
+      "description": "把 input 中的 Base64 字符串解码为 UTF-8 文本。",
+      "kind": "script",
+      "category": "dev",
+      "requirement": "需要本机已安装 Node.js（随 Mew 自带运行环境可用）",
+      "preview": "JavaScript 脚本 · 通过 input 传入文本",
+      "risk": "read",
+      "script": {
+        "language": "javascript",
+        "source": "import fs from 'node:fs';\nconst input = fs.readFileSync(0, 'utf8');\nconst text = input.replace(/\\s+/g, '');\nif (!text) { console.error('请通过 input 传入 Base64 字符串'); process.exit(1); }\nconsole.log(Buffer.from(text, 'base64').toString('utf8'));\n",
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "tool-url-encode",
+      "name": "URL 编码",
+      "description": "对 input 文本做 encodeURIComponent 编码，适合拼接查询参数。",
+      "kind": "script",
+      "category": "dev",
+      "requirement": "需要本机已安装 Node.js（随 Mew 自带运行环境可用）",
+      "preview": "JavaScript 脚本 · 通过 input 传入文本",
+      "risk": "read",
+      "script": {
+        "language": "javascript",
+        "source": "import fs from 'node:fs';\nconst input = fs.readFileSync(0, 'utf8');\nconsole.log(encodeURIComponent(input));\n",
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "tool-url-decode",
+      "name": "URL 解码",
+      "description": "对 input 中的 URL 编码文本做 decodeURIComponent 解码。",
+      "kind": "script",
+      "category": "dev",
+      "requirement": "需要本机已安装 Node.js（随 Mew 自带运行环境可用）",
+      "preview": "JavaScript 脚本 · 通过 input 传入文本",
+      "risk": "read",
+      "script": {
+        "language": "javascript",
+        "source": "import fs from 'node:fs';\nconst input = fs.readFileSync(0, 'utf8');\ntry { console.log(decodeURIComponent(input.trim())); }\ncatch (e) { console.error('URL 解码失败：' + e.message); process.exit(1); }\n",
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "tool-text-stats",
+      "name": "文本统计分析",
+      "description": "统计 input 的字符数、去空白字符数、行数、词数、中文字符数、数字个数与最长行长度。",
+      "kind": "script",
+      "category": "dev",
+      "requirement": "需要本机已安装 Node.js（随 Mew 自带运行环境可用）",
+      "preview": "JavaScript 脚本 · 通过 input 传入文本",
+      "risk": "read",
+      "script": {
+        "language": "javascript",
+        "source": "import fs from 'node:fs';\nconst input = fs.readFileSync(0, 'utf8');\nconst s = input;\nconst chars = [...s].length;\nconst noSpace = [...s.replace(/\\s/g, '')].length;\nconst lines = s.length ? s.split(/\\r?\\n/) : [];\nconst words = (s.match(/[A-Za-z0-9_]+/g) || []).length;\nconst cjk = (s.match(/[\\u4e00-\\u9fff]/g) || []).length;\nconst digits = (s.match(/[0-9]/g) || []).length;\nconst longest = lines.reduce((m, l) => Math.max(m, [...l].length), 0);\nconsole.log(JSON.stringify({ 字符数: chars, 去空白字符数: noSpace, 行数: lines.length, 英文单词数: words, 中文字符数: cjk, 数字个数: digits, 最长行字符数: longest }, null, 2));\n",
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "tool-line-dedupe",
+      "name": "行去重并排序",
+      "description": "把 input 按行拆分，去除首尾空白、忽略空行、去重后按字典序排序输出。",
+      "kind": "script",
+      "category": "dev",
+      "requirement": "需要本机已安装 Node.js（随 Mew 自带运行环境可用）",
+      "preview": "JavaScript 脚本 · 通过 input 传入文本",
+      "risk": "read",
+      "script": {
+        "language": "javascript",
+        "source": "import fs from 'node:fs';\nconst input = fs.readFileSync(0, 'utf8');\nconst lines = input.split(/\\r?\\n/).map(l => l.trim()).filter(Boolean);\nconst unique = [...new Set(lines)].sort((a, b) => a.localeCompare(b, 'zh-CN'));\nconsole.log(unique.join('\\n'));\nconsole.log('\\n共 ' + lines.length + ' 行，去重后 ' + unique.length + ' 行');\n",
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "tool-timestamp-to-date",
+      "name": "时间戳转日期时间",
+      "description": "把 input 中的 Unix 时间戳（10 位秒或 13 位毫秒）转为本地时间与 UTC ISO 时间；留空则使用当前时间。",
+      "kind": "script",
+      "category": "dev",
+      "requirement": "需要本机已安装 Node.js（随 Mew 自带运行环境可用）",
+      "preview": "JavaScript 脚本 · 通过 input 传入文本",
+      "risk": "read",
+      "script": {
+        "language": "javascript",
+        "source": "import fs from 'node:fs';\nconst input = fs.readFileSync(0, 'utf8');\nconst raw = input.trim();\nconst num = raw ? Number(raw) : Date.now();\nif (!Number.isFinite(num)) { console.error('请输入数字时间戳，例如 1767225600 或 1767225600000'); process.exit(1); }\nconst ms = Math.abs(num) < 1e12 ? num * 1000 : num;\nconst d = new Date(ms);\nif (Number.isNaN(d.getTime())) { console.error('时间戳超出有效范围'); process.exit(1); }\nconst pad = n => String(n).padStart(2, '0');\nconsole.log(JSON.stringify({ 输入: raw || '当前时间', 本地时间: d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()), UTC时间: d.toISOString(), 星期: ['日','一','二','三','四','五','六'][d.getDay()] }, null, 2));\n",
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "tool-date-to-timestamp",
+      "name": "日期时间转时间戳",
+      "description": "把 input 中的日期或时间字符串（如 2026-12-26 或 2026-12-26T10:00:00+08:00）转为秒级与毫秒级时间戳。",
+      "kind": "script",
+      "category": "dev",
+      "requirement": "需要本机已安装 Node.js（随 Mew 自带运行环境可用）",
+      "preview": "JavaScript 脚本 · 通过 input 传入文本",
+      "risk": "read",
+      "script": {
+        "language": "javascript",
+        "source": "import fs from 'node:fs';\nconst input = fs.readFileSync(0, 'utf8');\nconst raw = input.trim();\nif (!raw) { console.error('请通过 input 传入日期时间，例如 2026-12-26 10:00:00'); process.exit(1); }\nconst ms = Date.parse(raw.replace(' ', 'T'));\nif (Number.isNaN(ms)) { console.error('无法识别的日期时间：' + raw); process.exit(1); }\nconsole.log(JSON.stringify({ 输入: raw, 秒级时间戳: Math.floor(ms / 1000), 毫秒级时间戳: ms, UTC时间: new Date(ms).toISOString() }, null, 2));\n",
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "tool-secret-mask",
+      "name": "敏感信息脱敏",
+      "description": "自动把 input 中的邮箱、中国大陆手机号、身份证号、常见 API Key/Token 替换为 ***，适合分享日志前清理隐私。",
+      "kind": "script",
+      "category": "dev",
+      "requirement": "需要本机已安装 Node.js（随 Mew 自带运行环境可用）",
+      "preview": "JavaScript 脚本 · 通过 input 传入文本",
+      "risk": "read",
+      "script": {
+        "language": "javascript",
+        "source": "import fs from 'node:fs';\nconst input = fs.readFileSync(0, 'utf8');\nlet s = input;\nlet count = 0;\nconst sub = (re, rep) => { s = s.replace(re, (...a) => { count++; return typeof rep === 'function' ? rep(...a) : rep; }); };\nsub(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}/g, '***@***');\nsub(/(?<!\\d)1[3-9]\\d{9}(?!\\d)/g, '1**********');\nsub(/(?<!\\d)\\d{17}[\\dXx](?!\\d)/g, '******************');\nsub(/\\b(sk-[A-Za-z0-9_-]{12,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,})\\b/g, '***');\nsub(/((?:api[_-]?key|token|secret|password|passwd|pwd)\\s*[=:]\\s*)([^\\s,;'\"]+)/gi, (m, k) => k + '***');\nconsole.log(s);\nconsole.error('已脱敏 ' + count + ' 处');\n",
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "tool-csv-to-json",
+      "name": "CSV 转 JSON",
+      "description": "把 input 中的 CSV 文本（第一行为表头，支持双引号包裹与逗号转义）转换为 JSON 数组。",
+      "kind": "script",
+      "category": "dev",
+      "requirement": "需要本机已安装 Node.js（随 Mew 自带运行环境可用）",
+      "preview": "JavaScript 脚本 · 通过 input 传入文本",
+      "risk": "read",
+      "script": {
+        "language": "javascript",
+        "source": "import fs from 'node:fs';\nconst input = fs.readFileSync(0, 'utf8');\nconst text = input.replace(/^\\uFEFF/, '');\nif (!text.trim()) { console.error('请通过 input 传入 CSV 文本'); process.exit(1); }\nconst rows = []; let row = [], cell = '', q = false;\nfor (let i = 0; i < text.length; i++) {\n  const ch = text[i];\n  if (q) {\n    if (ch === '\"' && text[i + 1] === '\"') { cell += '\"'; i++; }\n    else if (ch === '\"') q = false;\n    else cell += ch;\n  } else if (ch === '\"') q = true;\n  else if (ch === ',') { row.push(cell); cell = ''; }\n  else if (ch === '\\n') { row.push(cell); rows.push(row); row = []; cell = ''; }\n  else if (ch !== '\\r') cell += ch;\n}\nif (cell || row.length) { row.push(cell); rows.push(row); }\nconst header = rows.shift().map(h => h.trim());\nconst out = rows.filter(r => r.some(c => c !== '')).map(r => Object.fromEntries(header.map((h, i) => [h, (r[i] ?? '').trim()])));\nconsole.log(JSON.stringify(out, null, 2));\n",
+        "timeoutMs": 15000
+      }
+    }
+  ]
+}
