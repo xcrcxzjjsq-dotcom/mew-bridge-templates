@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "kind": "mew-bridge-templates",
+  "name": "Mew 官方 · 开发工具链",
+  "templates": [
+    {
+      "id": "dev-git-version",
+      "name": "Git 版本",
+      "description": "查看本机安装的 Git 版本。",
+      "kind": "cli",
+      "category": "dev",
+      "requirement": "需要本机已安装 Git 并加入 PATH",
+      "preview": "git --version",
+      "risk": "read",
+      "cli": {
+        "command": "git",
+        "args": [
+          "--version"
+        ],
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "dev-git-log",
+      "name": "最近 Git 提交",
+      "description": "查看当前仓库最近 8 条提交记录（单行装饰格式）。",
+      "kind": "cli",
+      "category": "dev",
+      "requirement": "需要本机已安装 Git，并在 Git 仓库目录中运行",
+      "preview": "git log -8 --oneline --decorate",
+      "risk": "read",
+      "cli": {
+        "command": "git",
+        "args": [
+          "log",
+          "-8",
+          "--oneline",
+          "--decorate"
+        ],
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "dev-pnpm-version",
+      "name": "pnpm 版本",
+      "description": "查看本机 pnpm 包管理器版本。",
+      "kind": "cli",
+      "category": "dev",
+      "requirement": "需要本机已安装 pnpm",
+      "preview": "pnpm --version",
+      "risk": "read",
+      "cli": {
+        "command": "pnpm",
+        "args": [
+          "--version"
+        ],
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "dev-pip-version",
+      "name": "pip 版本",
+      "description": "查看本机 pip 版本与对应 Python 路径。",
+      "kind": "cli",
+      "category": "dev",
+      "requirement": "需要本机已安装 Python / pip",
+      "preview": "pip --version",
+      "risk": "read",
+      "cli": {
+        "command": "pip",
+        "args": [
+          "--version"
+        ],
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "dev-docker-version",
+      "name": "Docker 版本",
+      "description": "查看本机 Docker 客户端版本。",
+      "kind": "cli",
+      "category": "dev",
+      "requirement": "需要本机已安装 Docker",
+      "preview": "docker --version",
+      "risk": "read",
+      "cli": {
+        "command": "docker",
+        "args": [
+          "--version"
+        ],
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "dev-java-version",
+      "name": "Java 版本",
+      "description": "查看本机 Java 运行时版本。",
+      "kind": "cli",
+      "category": "dev",
+      "requirement": "需要本机已安装 Java",
+      "preview": "java -version",
+      "risk": "read",
+      "cli": {
+        "command": "java",
+        "args": [
+          "-version"
+        ],
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "dev-go-version",
+      "name": "Go 版本",
+      "description": "查看本机 Go 工具链版本。",
+      "kind": "cli",
+      "category": "dev",
+      "requirement": "需要本机已安装 Go",
+      "preview": "go version",
+      "risk": "read",
+      "cli": {
+        "command": "go",
+        "args": [
+          "version"
+        ],
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "dev-rustc-version",
+      "name": "Rust 版本",
+      "description": "查看本机 Rust 编译器版本。",
+      "kind": "cli",
+      "category": "dev",
+      "requirement": "需要本机已安装 Rust",
+      "preview": "rustc --version",
+      "risk": "read",
+      "cli": {
+        "command": "rustc",
+        "args": [
+          "--version"
+        ],
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "dev-dotnet-version",
+      "name": ".NET 版本",
+      "description": "查看本机 .NET SDK 版本。",
+      "kind": "cli",
+      "category": "dev",
+      "requirement": "需要本机已安装 .NET SDK",
+      "preview": "dotnet --version",
+      "risk": "read",
+      "cli": {
+        "command": "dotnet",
+        "args": [
+          "--version"
+        ],
+        "timeoutMs": 15000
+      }
+    }
+  ]
+}
