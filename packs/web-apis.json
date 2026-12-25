@@ -1,0 +1,272 @@
+{
+  "version": 1,
+  "kind": "mew-bridge-templates",
+  "name": "Mew 官方 · 公开 API 精选",
+  "templates": [
+    {
+      "id": "api-ip-location",
+      "name": "IP 归属地查询",
+      "description": "查询本机公网 IP 的归属地、运营商和时区（ipwho.is，无需密钥）。",
+      "kind": "http",
+      "category": "api",
+      "requirement": "无需密钥，联网即可使用",
+      "preview": "GET https://ipwho.is/?lang=zh-CN",
+      "risk": "read",
+      "http": {
+        "method": "GET",
+        "url": "https://ipwho.is/",
+        "query": [
+          {
+            "key": "lang",
+            "value": "zh-CN"
+          }
+        ],
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "api-myip-text",
+      "name": "本机 IP 归属地（中文）",
+      "description": "以中文纯文本返回当前公网 IP 与所属省市运营商。",
+      "kind": "http",
+      "category": "api",
+      "requirement": "无需密钥，联网即可使用",
+      "preview": "GET https://myip.ipip.net",
+      "risk": "read",
+      "http": {
+        "method": "GET",
+        "url": "https://myip.ipip.net",
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "api-city-geocode",
+      "name": "城市经纬度查询",
+      "description": "按城市名查询经纬度、省份和国家，可配合“实时天气”使用。需要提供 name（如 荆州）。",
+      "kind": "http",
+      "category": "api",
+      "requirement": "需要提供城市名参数 name，例如 荆州；无需密钥",
+      "preview": "GET https://geocoding-api.open-meteo.com/v1/search",
+      "risk": "read",
+      "http": {
+        "method": "GET",
+        "url": "https://geocoding-api.open-meteo.com/v1/search",
+        "query": [
+          {
+            "key": "name",
+            "value": "{name}"
+          },
+          {
+            "key": "count",
+            "value": "5"
+          },
+          {
+            "key": "language",
+            "value": "zh"
+          },
+          {
+            "key": "format",
+            "value": "json"
+          }
+        ],
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "api-weather-now",
+      "name": "实时天气",
+      "description": "查询指定经纬度的当前天气：温度、体感温度、湿度、降水、风速（Open-Meteo，无需密钥）。需要 latitude、longitude、timezone。",
+      "kind": "http",
+      "category": "api",
+      "requirement": "需要 latitude、longitude、timezone（如 Asia/Shanghai），可先用“城市经纬度查询”获得坐标",
+      "preview": "GET https://api.open-meteo.com/v1/forecast",
+      "risk": "read",
+      "http": {
+        "method": "GET",
+        "url": "https://api.open-meteo.com/v1/forecast",
+        "query": [
+          {
+            "key": "latitude",
+            "value": "{latitude}"
+          },
+          {
+            "key": "longitude",
+            "value": "{longitude}"
+          },
+          {
+            "key": "current",
+            "value": "temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,wind_speed_10m"
+          },
+          {
+            "key": "timezone",
+            "value": "{timezone}"
+          }
+        ],
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "api-air-quality",
+      "name": "空气质量查询",
+      "description": "查询指定经纬度的当前空气质量：PM2.5、PM10 与 AQI（Open-Meteo，无需密钥）。需要 latitude、longitude、timezone。",
+      "kind": "http",
+      "category": "api",
+      "requirement": "需要 latitude、longitude、timezone（如 Asia/Shanghai）",
+      "preview": "GET https://air-quality-api.open-meteo.com/v1/air-quality",
+      "risk": "read",
+      "http": {
+        "method": "GET",
+        "url": "https://air-quality-api.open-meteo.com/v1/air-quality",
+        "query": [
+          {
+            "key": "latitude",
+            "value": "{latitude}"
+          },
+          {
+            "key": "longitude",
+            "value": "{longitude}"
+          },
+          {
+            "key": "current",
+            "value": "pm10,pm2_5,us_aqi"
+          },
+          {
+            "key": "timezone",
+            "value": "{timezone}"
+          }
+        ],
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "api-exchange-rates",
+      "name": "汇率查询",
+      "description": "查询欧洲央行参考汇率。需要 from（基准货币，如 USD）和 to（目标货币，如 CNY,EUR,JPY）。",
+      "kind": "http",
+      "category": "api",
+      "requirement": "需要 from 与 to 货币代码，如 from=USD、to=CNY,EUR,JPY；无需密钥",
+      "preview": "GET https://api.frankfurter.app/latest",
+      "risk": "read",
+      "http": {
+        "method": "GET",
+        "url": "https://api.frankfurter.app/latest",
+        "query": [
+          {
+            "key": "from",
+            "value": "{from}"
+          },
+          {
+            "key": "to",
+            "value": "{to}"
+          }
+        ],
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "api-holidays",
+      "name": "法定节假日",
+      "description": "查询指定国家与年份的法定节假日列表（date.nager.at，无需密钥）。需要 year（如 2026）与 country（如 CN）。",
+      "kind": "http",
+      "category": "api",
+      "requirement": "需要 year（如 2026）与 country 代码（如 CN、US、JP）；无需密钥",
+      "preview": "GET https://date.nager.at/api/v3/PublicHolidays/{year}/{country}",
+      "risk": "read",
+      "http": {
+        "method": "GET",
+        "url": "https://date.nager.at/api/v3/PublicHolidays/{year}/{country}",
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "api-npm-latest",
+      "name": "npm 包最新版本",
+      "description": "查询 npm 上某个包的最新版本号与基本信息。需要 package（包名，如 react）。",
+      "kind": "http",
+      "category": "api",
+      "requirement": "需要 package 包名，如 react；无需密钥",
+      "preview": "GET https://registry.npmjs.org/{package}/latest",
+      "risk": "read",
+      "http": {
+        "method": "GET",
+        "url": "https://registry.npmjs.org/{package}/latest",
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "api-pypi-info",
+      "name": "PyPI 包信息",
+      "description": "查询 PyPI 上某个 Python 包的最新版本、作者与主页。需要 package（包名，如 requests）。",
+      "kind": "http",
+      "category": "api",
+      "requirement": "需要 package 包名，如 requests；无需密钥",
+      "preview": "GET https://pypi.org/pypi/{package}/json",
+      "risk": "read",
+      "http": {
+        "method": "GET",
+        "url": "https://pypi.org/pypi/{package}/json",
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "api-github-repo",
+      "name": "GitHub 仓库信息",
+      "description": "查询 GitHub 仓库的 Star 数、语言、简介与默认分支。需要 owner 和 repo（如 electron / electron）。",
+      "kind": "http",
+      "category": "api",
+      "requirement": "需要 owner 与 repo，如 owner=electron、repo=electron；无需登录（有匿名速率限制）",
+      "preview": "GET https://api.github.com/repos/{owner}/{repo}",
+      "risk": "read",
+      "http": {
+        "method": "GET",
+        "url": "https://api.github.com/repos/{owner}/{repo}",
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "api-github-zen",
+      "name": "GitHub 每日一句",
+      "description": "获取 GitHub 的一句编程格言（随机返回一句，无需参数）。",
+      "kind": "http",
+      "category": "api",
+      "requirement": "无需密钥，联网即可使用",
+      "preview": "GET https://api.github.com/zen",
+      "risk": "read",
+      "http": {
+        "method": "GET",
+        "url": "https://api.github.com/zen",
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "api-open-er-rates",
+      "name": "汇率查询（备用源）",
+      "description": "查询以某货币为基准的全球汇率（open.er-api.com，无需密钥）。需要 base（如 USD、CNY）。",
+      "kind": "http",
+      "category": "api",
+      "requirement": "需要 base 基准货币代码，如 USD、CNY；无需密钥",
+      "preview": "GET https://open.er-api.com/v6/latest/{base}",
+      "risk": "read",
+      "http": {
+        "method": "GET",
+        "url": "https://open.er-api.com/v6/latest/{base}",
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "api-hn-top",
+      "name": "Hacker News 热榜",
+      "description": "获取 Hacker News 当前最高热度的 500 条帖子 ID（官方 Firebase API，无需密钥）。",
+      "kind": "http",
+      "category": "api",
+      "requirement": "无需密钥，联网即可使用",
+      "preview": "GET https://hacker-news.firebaseio.com/v0/topstories.json",
+      "risk": "read",
+      "http": {
+        "method": "GET",
+        "url": "https://hacker-news.firebaseio.com/v0/topstories.json",
+        "timeoutMs": 15000
+      }
+    }
+  ]
+}
