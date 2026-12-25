@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "kind": "mew-bridge-templates",
+  "name": "Mew 官方 · 系统与网络诊断",
+  "templates": [
+    {
+      "id": "sys-os-info",
+      "name": "系统版本与运行时间",
+      "description": "查看 Windows 版本、内部版本号和上次启动时间。",
+      "kind": "cli",
+      "category": "dev",
+      "requirement": "Windows 系统，依赖系统自带 PowerShell",
+      "preview": "powershell -NoProfile -Command Get-CimInstance Win32_OperatingSystem | Select-Object Caption,Version,LastBootUpTime | Format-List",
+      "risk": "read",
+      "cli": {
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-Command",
+          "Get-CimInstance Win32_OperatingSystem | Select-Object Caption,Version,LastBootUpTime | Format-List"
+        ],
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "sys-cpu-info",
+      "name": "CPU 型号与核心数",
+      "description": "查看处理器型号、物理核心数和逻辑线程数。",
+      "kind": "cli",
+      "category": "dev",
+      "requirement": "Windows 系统，依赖系统自带 PowerShell",
+      "preview": "powershell -NoProfile -Command Get-CimInstance Win32_Processor | Select-Object Name,NumberOfCores,NumberOfLogicalProcessors,MaxClockSpeed | Format-List",
+      "risk": "read",
+      "cli": {
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-Command",
+          "Get-CimInstance Win32_Processor | Select-Object Name,NumberOfCores,NumberOfLogicalProcessors,MaxClockSpeed | Format-List"
+        ],
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "sys-memory-usage",
+      "name": "内存使用情况",
+      "description": "查看物理内存总量与当前可用内存（GB）。",
+      "kind": "cli",
+      "category": "dev",
+      "requirement": "Windows 系统，依赖系统自带 PowerShell",
+      "preview": "powershell -NoProfile -Command [math]::Round((Get-CimInstance Win32_OperatingSystem).TotalVisibleMemorySize/1MB,1); [math]::Round((Get-CimInstance Win32_Operati",
+      "risk": "read",
+      "cli": {
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-Command",
+          "[math]::Round((Get-CimInstance Win32_OperatingSystem).TotalVisibleMemorySize/1MB,1); [math]::Round((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1MB,1)"
+        ],
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "sys-top-processes",
+      "name": "CPU 占用最高的进程",
+      "description": "列出累计 CPU 时间最高的前 10 个进程及内存占用。",
+      "kind": "cli",
+      "category": "dev",
+      "requirement": "Windows 系统，依赖系统自带 PowerShell",
+      "preview": "powershell -NoProfile -Command Get-Process | Sort-Object CPU -Descending | Select-Object -First 10 Name,Id,@{n='CPU_s';e={[math]::Round($_.CPU,1)}},@{n='MemMB';",
+      "risk": "read",
+      "cli": {
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-Command",
+          "Get-Process | Sort-Object CPU -Descending | Select-Object -First 10 Name,Id,@{n='CPU_s';e={[math]::Round($_.CPU,1)}},@{n='MemMB';e={[math]::Round($_.WorkingSet64/1MB,0)}} | Format-Table -AutoSize"
+        ],
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "sys-ports",
+      "name": "本机监听端口",
+      "description": "列出当前正在监听的 TCP 端口及对应进程 PID（前 40 条）。",
+      "kind": "cli",
+      "category": "dev",
+      "requirement": "Windows 系统，依赖系统自带 PowerShell",
+      "preview": "powershell -NoProfile -Command Get-NetTCPConnection -State Listen | Sort-Object LocalPort | Select-Object -First 40 LocalAddress,LocalPort,OwningProcess | Forma",
+      "risk": "read",
+      "cli": {
+        "command": "powershell",
+        "args": [
+          "-NoProfile",
+          "-Command",
+          "Get-NetTCPConnection -State Listen | Sort-Object LocalPort | Select-Object -First 40 LocalAddress,LocalPort,OwningProcess | Format-Table -AutoSize"
+        ],
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "net-ping",
+      "name": "网络连通性测试",
+      "description": "向公共 DNS 223.5.5.5 发送 4 个 ICMP 包，检测外网连通性和延迟。",
+      "kind": "cli",
+      "category": "dev",
+      "requirement": "Windows 系统，系统自带命令；目标固定为 223.5.5.5",
+      "preview": "ping -n 4 223.5.5.5",
+      "risk": "read",
+      "cli": {
+        "command": "ping",
+        "args": [
+          "-n",
+          "4",
+          "223.5.5.5"
+        ],
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "net-dns",
+      "name": "DNS 解析测试",
+      "description": "解析 www.baidu.com 的 A 记录，检查 DNS 是否正常。",
+      "kind": "cli",
+      "category": "dev",
+      "requirement": "Windows 系统，系统自带命令；目标固定为 www.baidu.com",
+      "preview": "nslookup www.baidu.com",
+      "risk": "read",
+      "cli": {
+        "command": "nslookup",
+        "args": [
+          "www.baidu.com"
+        ],
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "net-arp",
+      "name": "局域网 ARP 表",
+      "description": "查看本机邻居设备的 IP 与 MAC 地址映射（arp -a）。",
+      "kind": "cli",
+      "category": "dev",
+      "requirement": "Windows 系统，系统自带命令",
+      "preview": "arp -a",
+      "risk": "read",
+      "cli": {
+        "command": "arp",
+        "args": [
+          "-a"
+        ],
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "net-route",
+      "name": "IPv4 路由表",
+      "description": "查看本机 IPv4 路由表，排查网关与转发路径（route print -4）。",
+      "kind": "cli",
+      "category": "dev",
+      "requirement": "Windows 系统，系统自带命令",
+      "preview": "route print -4",
+      "risk": "read",
+      "cli": {
+        "command": "route",
+        "args": [
+          "print",
+          "-4"
+        ],
+        "timeoutMs": 15000
+      }
+    }
+  ]
+}
